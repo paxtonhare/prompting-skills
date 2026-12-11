@@ -1,47 +1,58 @@
-# GPT-6.2 Astra prompt snippets
+# GPT-6.3 Astra prompt snippets
 
-## Short vendor excerpts
+## Vendor excerpts
 
-Verbatim from [OpenAI's GPT-6.2 prompting guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.2-astra#prompting-best-practices)
-(read 2026-11-18). OpenAI offers these patterns as starting points for Astra
-and Sol.
+Verbatim from [OpenAI's GPT-6.3 prompting guide](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra#prompting-best-practices)
+(read 2026-12-11). Adapt them to the intended audience, task scope, and output.
 
-- Writing style: “Give the user enough context to follow your reasoning.”
-- Task completion: “Make reasonable, reversible assumptions to carry work forward and state them if it progresses the task within scope.”
-- Coding style: “Skip new tests unless requested, required by the repo, or needed to catch a specific regression existing tests would miss.”
+**Independent judgment**
+
+```text
+When the user challenges your work, evaluate the feedback on its merits. If your reasoning still holds, defend it. If you’re unsure, investigate further. If you were wrong, acknowledge the specific mistake and correct it.
+```
+
+**Task completion**
+
+```text
+If your chosen approach creates an obstacle causing you to stop or pause work, change your approach within the task scope and continue unless the user's instructions, an applicable policy, or a genuine technical dependency independently requires that condition.
+```
+
+**Progress updates**
+
+```text
+During ongoing work, aim to send a brief commentary update roughly every 60 seconds. Send the update at a natural time after the step you are working on. Then carry on with the task.
+```
+
+**Writing for others**
+
+```text
+Distinguish between context that helps you write and information that belongs in the communication. Leave out irrelevant background, internal deliberations, and information the user would not reasonably intend to share with this audience.
+```
 
 ## Completion and approval (untested example)
 
 ```text
 Finish when the requested behavior works and you have inspected the result and
-run the relevant checks. Fix failures caused by your change and recheck. Make
-reasonable, reversible assumptions within scope and report material ones. Pause
-for a material scope decision, an actual blocker, or an action requiring
-approval. Continue any independent authorized work while waiting.
+run the relevant checks. If an approach fails, try another one within scope.
+Stop before changing the requested deliverable, spending money, or publishing.
+Do not work around warnings that signal an approval gate or policy restriction.
+If one part is blocked, finish the independent work and explain what remains.
 ```
 
-## Self-contained final (untested example)
+## Review a recording (untested example)
 
 ```text
-Write the final as the reader's first look at the work. Lead with the outcome,
-then give the evidence and any remaining limits. Use the audience's terminology
-and explain anything they would otherwise need earlier updates or tool output
-to understand.
+Check whether each narrated instruction matches what happens on screen. Pay
+particular attention to brief transitions and overlapping speech. Report the
+timestamp, what you heard or saw, and any ambiguity for each mismatch.
 ```
 
-## Coding conventions (untested example)
+## Legacy: GPT-6.2 excerpts
 
-```text
-Use the repository's existing parsing helpers if they preserve caller behavior.
-Keep the change readable and run the affected checks. Add a focused test if
-requested, required by the repo, or needed to catch a concrete regression the
-existing suite would miss.
-```
+Verbatim from [OpenAI's GPT-6.2 prompting guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.2-astra#prompting-best-practices)
+(read 2026-11-18). Use these for older integrations, not as blanket additions
+when migrating to 6.3.
 
-## Visual brief (untested example)
-
-```text
-Use the supplied reference for photo treatment and typography. Keep labels and
-status text that help readers act; omit copy that restates the interface. Render
-the result and compare it with the reference before finishing.
-```
+- Writing style: “Give the user enough context to follow your reasoning.”
+- Task completion: “Make reasonable, reversible assumptions to carry work forward and state them if it progresses the task within scope.”
+- Coding style: “Skip new tests unless requested, required by the repo, or needed to catch a specific regression existing tests would miss.”
