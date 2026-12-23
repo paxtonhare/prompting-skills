@@ -1,4 +1,26 @@
-# Claude Opus 5.5 drop-in snippets
+# Claude Opus 5.6 drop-in snippets
+
+Verbatim from [Anthropic's guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6), read 2026-12-23. Results below are Anthropic's, not guarantees.
+Use only for observed issues, within existing tool, approval and Stop rules.
+
+## Coding starts silently (system prompt)
+
+Plans reliably came first, at about 10% more output tokens.
+
+```text
+Before you start, tell the user in a sentence or two what you plan to do. While you work, give the user a short update alongside your next tool call whenever you start a major new part of the work, change your plan, or launch something slow.
+```
+
+## Excessive document research (start of system prompt, not coding)
+
+Cost fell 10–33% on document and research tasks, but web research and
+workflow scores slipped slightly. Use only if the final answer stands alone.
+
+```text
+Keep each tool output small. Use narrow search terms and print only the few lines or the one section you need. Widen only if the first look misses. The reader sees only your final answer, not your research, so anything you found and left out is lost to them.
+```
+
+# Legacy: Claude Opus 5.5 drop-in snippets
 
 Verbatim from Anthropic's "Prompting Claude Opus 5.5" guide and the claude.dev
 post "Getting the most out of Opus 5.5" (read 2026-09-25).

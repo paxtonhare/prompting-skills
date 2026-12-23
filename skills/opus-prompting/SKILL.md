@@ -1,9 +1,42 @@
 ---
 name: opus-prompting
-description: Prompting guidance for Claude Opus 5.5 (claude-opus-5-5, anthropic/claude-opus-5-5). Use when writing or revising a prompt, subagent task, system prompt, CLAUDE.md, or agent harness that Opus will run, or when Opus stops mid-run to report, thinks too long, or makes generic frontend designs.
+description: Prompting guidance for Claude Opus 5.6 (claude-opus-5-6, anthropic/claude-opus-5-6) and legacy 5.5 (claude-opus-5-5, anthropic/claude-opus-5-5). Use when writing or revising a prompt, subagent task, system prompt, CLAUDE.md, or agent harness that Opus will run, or when Opus stops mid-run to report, thinks too long, or makes generic frontend designs.
 ---
 
-# Prompting Claude Opus 5.5
+# Prompting Claude Opus 5.6
+
+Source: [Anthropic's Opus 5.6 guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6), read 2026-12-23.
+
+Run existing 5.5 prompts unchanged first. Record the failing example, then
+try just the matching [snippet](references/snippets.md) and compare with
+baseline. These are direct API patterns, not additions to Claude Code.
+For either version, enforce approvals, Stop and tool permissions in the host.
+Never resume past a stop or route around a refusal (`stop_reason: "refusal"`).
+
+## What changed from 5.5
+
+- Use adaptive thinking and start `output_config.effort` at `medium`.
+  The same effort label buys different amounts of thinking. Trial `low` for
+  cost or latency; compare quality, tokens and cost per completed task.
+  Thinking counts toward `max_tokens`; for long coding turns Anthropic
+  recommends 128,000 with streaming, not a universal budget.
+- Preserve the system prompt, tools and earlier turns, including thinking
+  and tool results. Editing the prefix can cause a 400. Append instructions
+  in a new message; change the system prompt only in fresh conversations.
+- Beta compaction summaries are longer. A 4,096 cap often yielded nothing.
+  Allow at least 16,000 `max_tokens`, or at least 64,000 with streaming at
+  `xhigh`/`max`, on the summary request or **every** threshold-compaction
+  request. Check for missing or truncated summaries before discarding state.
+- Coding agents can start with tools instead of a plan. If users need updates,
+  target major transitions and slow work, not a fixed tool count. Show text;
+  for longer update summaries use adaptive `display: "updates"` with the
+  `thinking-display-updates-2026-08-18` beta. Otherwise those blocks can be empty.
+- Research can run wider while writing gets shorter. Don't automatically
+  carry over broad exploration or grammar-dropping brevity rules. Check for
+  unnecessary reads and missing findings separately. Avoid blanket permission
+  to continue: Anthropic saw weaker instruction following with less checking in.
+
+# Legacy: Claude Opus 5.5 only
 
 Sources, read 2026-09-25:
 
@@ -87,8 +120,7 @@ still work, so prune before you add.
 - Declare a send-to-user tool from the first request if it must hand over
   verbatim content mid-turn.
 - Dense visuals: higher resolution plus a crop tool or a PIL/OpenCV container.
-- Refusals: finding vulnerabilities in source code is allowed. Bio safeguards
-  match Fable 5.1.
+- Respect refusals; don't treat them as transient errors.
 
 ## Check before sending
 
